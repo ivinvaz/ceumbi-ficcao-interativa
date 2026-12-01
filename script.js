@@ -8,7 +8,17 @@ const legendaDisplay = document.querySelector(".Legenda");
 
 const mapa = {
     mapaInicial: {
-        sala0: {itensNecessarios: ["item3"],itensRecebidos: [],itensParaSobreviver: [],acessa: ["mapa1_sala0", "mapa1_sala1", "mapa1_sala2", "mapa1_sala3"],historia: "textoHistoria",textoBotao: "textoBotao",explorado: true,temVolta: true,mortal: false}
+        sala0: {
+            itensNecessarios: ["item3"],
+            itensRecebidos: [],
+            itensParaSobreviver: [],
+            acessa: ["mapa1_sala0", "mapa1_sala1", "mapa1_sala2", "mapa1_sala3"],
+            historia: "textoHistoria",
+            textoBotao: "textoBotao",
+            explorado: true,
+            temVolta: true,
+            mortal: false
+        }
     },
 
     mapa1: {
@@ -129,10 +139,34 @@ function encontrarSala(local) {
     return mapa[nomeMapa][nomeSala];
 }
 
-//O que falta:
-//Lógica de retorno, duas funções, uma para verificar se o botão de retorno deve ser demonstrado, e outra para quando o botão for usado e o usuário precisar retornar ao posicionamento anterior.
-//Lógica de itens, verificar os itens na mochila, receber item, escolher os emojis
-//Lógica de dano, tomar dano, verificar se está sem vida para gameover
-//Lógica de jogo, tela de gameover, tela de vitória
-//Cores na legenda
-//História
+// ISSUE 01 - Métodos da lógica de retorno
+
+// Criar um método que verifica se na posição atual o botão de retorno deve ficar disponível, este método deve ser chamado em toda mudança de posicionamento.
+
+// Criar um listener para quando o botão de retornar for usado, fazendo com que o usuário retorne a ultima posição registrada.
+
+// ISSUE 2 - Métodos da lógica de itens
+
+// Escolher os emojis que irão representar cada item.
+
+// Criar um método que atualiza os itens na mochila e renderizados na tela.
+
+// Criar um método que verifica se a mochila possue um item específico.
+
+// ISSUE 3 - Métodos da lógica de dano
+
+// Criar um método para verificar se um usuário está sem vida, se sim, vai ao final de gameover. Este método deve ser chamado a cada mudança de posicionamento ou alteração na vida.
+
+// Criar um método para receber um dano e retirar um coração da tela.
+
+// ISSUE 4 - Métodos da lógica de movimento
+
+// Criar um método que verifica se a próxima casa é possível de ser acessada, caso não, renderiza uma mensagem na caixa de mensagens explicando o por que.
+
+// ISSUE 5 - Cores na legenda e botões.
+
+// Escolher as cores da legenda e dos botões e alterar no código a lógica dos seus métodos para que eles se adequem a elas corretamente.
+
+// ISSUE 6 - História
+
+// Desenvolver toda a história do jogo com base no mapa pré-estabelecido.
