@@ -22,7 +22,7 @@ const mapa = {
     },
 
     mapa1: {
-        sala0: {itensNecessarios: [],itensRecebidos: ["item1"],itensParaSobreviver: [],acessa: ["mapa3_sala0", "mapa1_sala3"],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: true,mortal: false},
+        sala0: {itensNecessarios: [],itensRecebidos: ["item1"],itensParaSobreviver: [],acessa: ["mapa3_sala0", "mapa1_sala3"],historia: "textoHistoria",textoBotao: "textoBotao123",explorado: false,temVolta: true,mortal: false},
         sala1: {itensNecessarios: [],itensRecebidos: [],itensParaSobreviver: [],acessa: ["mapa3_sala0", "mapa2_sala3"],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: true,mortal: false},
         sala2: {itensNecessarios: ["item1"],itensRecebidos: ["item2"],itensParaSobreviver: [],acessa: ["mapa1_sala3", "mapa2_sala0"],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: true,mortal: false},
         sala3: {itensNecessarios: [],itensRecebidos: [],itensParaSobreviver: [],acessa: ["mapa2_sala3", "mapa2_sala1"],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: true,mortal: false}
@@ -70,6 +70,14 @@ botoesDisplay.addEventListener("click", (event) => {
 
     if (!coordAtual.acessa.includes(proximoLocal)) return;
 
+    let itensNecessarios = encontrarSala(proximoLocal).itensNecessarios;
+
+    let itensDaMochila = mochila[0];
+
+    let podeEntrar = itensNecessarios.every(item => itensDaMochila.includes(item));
+
+    if (!podeEntrar) return;
+
     coordAnterior = coordAtualId;
 
     coordAtualId = proximoLocal;
@@ -91,7 +99,7 @@ function renderizarBotoes() {
             "beforeend",
             criarBotao(
                 local,
-                localApontado.historia,
+                localApontado.textoBotao,
                 localApontado.itensNecessarios,
                 localApontado.mortal,
                 localApontado.explorado
