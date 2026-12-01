@@ -18,8 +18,8 @@ main {
     flex-direction: column;
     height: 100%;
     background-color: #073F07;
-    align-items: center;  
-    justify-content: center; 
+    align-items: center;
+    justify-content: center;
 }
 
 .Title{
@@ -97,7 +97,7 @@ main {
     border-radius: 1rem;
     padding: 1rem;
     cursor: pointer;
-    align-self: flex-start; 
+    align-self: flex-start;
     margin: 0 0 0 1rem;
     color: white;
     font-size: 0.9rem;
@@ -107,4 +107,177 @@ main {
 .Legenda{
     display: none;
     gap: 1rem;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    height: auto;
+}
+
+main {
+    min-height: 100vh;
+    height: auto;
+    padding: clamp(1.25rem, 4vw, 3rem) 1rem;
+    gap: 1rem;
+}
+
+.Title {
+    max-width: 100%;
+    margin: 0;
+    font-size: clamp(2.1rem, 7vw, 5rem);
+    line-height: 1.15;
+    text-align: center;
+}
+
+.MenuInicial {
+    width: min(100%, 52rem);
+    padding: clamp(1rem, 4vw, 2rem);
+}
+
+.CaixaTextoInicial {
+    margin: clamp(1.5rem, 5vw, 4rem) 0 0;
+}
+
+.CaixaTextoInicial p {
+    line-height: 1.6;
+}
+
+.Jogo {
+    width: min(100%, 72rem);
+    margin: 0 auto;
+    padding: clamp(1rem, 3vw, 2rem);
+}
+
+.Info {
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 1rem;
+}
+
+.Info > p {
+    margin: 0.5rem 0;
+}
+
+.Texto {
+    padding: clamp(1rem, 3vw, 2rem);
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.Botoes {
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+
+.Botoes > button {
+    min-width: 0;
+    min-height: 5rem;
+    flex: 1 1 12rem;
+    overflow-wrap: anywhere;
+}
+
+.BotaoRetorno {
+    margin: 0;
+}
+
+.Legenda {
+    width: min(100%, 72rem);
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    padding: 0 0.5rem;
+}
+
+.Legenda > p {
+    margin: 0;
+    text-align: center;
+    line-height: 1.4;
+}
+
+button {
+    touch-action: manipulation;
+}
+
+button:focus-visible {
+    outline: 3px solid #ffffff;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    main {
+        justify-content: flex-start;
+    }
+
+    .Title {
+        font-size: clamp(2rem, 10vw, 3.25rem);
+    }
+
+    .ButtonJogar {
+        width: min(100%, 18rem);
+        padding: 0.9rem 1.5rem;
+    }
+
+    .Jogo {
+        padding: 1rem 0.75rem;
+    }
+
+    .Info {
+        justify-content: space-between;
+    }
+
+    .Info > p {
+        font-size: 1.1rem;
+    }
+
+    .Botoes {
+        flex-direction: column;
+        gap: 0.75rem;
+        padding: 0.75rem 0;
+    }
+
+    .Botoes > button {
+        width: 100%;
+        min-height: 4rem;
+        flex: 1 1 auto;
+    }
+
+    .BotaoRetorno {
+        align-self: stretch;
+        width: 100%;
+        min-height: 2.75rem;
+    }
+
+    .Legenda {
+        gap: 0.5rem;
+    }
+
+    .Legenda > p {
+        flex: 1 1 8rem;
+        font-size: 0.8rem;
+    }
+}
+
+@media (max-width: 360px) {
+    .Title {
+        font-size: 2rem;
+    }
+
+    .Info {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .Info > p {
+        font-size: 1rem;
+    }
+
+    .CaixaTextoInicial p {
+        font-size: 0.9rem;
+    }
 }
