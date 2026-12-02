@@ -101,15 +101,24 @@ function renderizarBotoes() {
                 local,
                 localApontado.textoBotao,
                 localApontado.itensNecessarios,
-                localApontado.mortal,
-                localApontado.explorado
+                localApontado
             )
         );
     });
 }
 
-function criarBotao(id, texto, itensNecessario, mortal, explorado) {
+function criarBotao(id, texto, itensNecessario, objeto) {
     let corBackground = "#6B7D7D";
+
+    if(objeto.explorado) 
+        if(objeto.mortal) corBackground = "#c71313"; 
+        if(objeto.temVolta) corBackground = "#36644c"; 
+        if(!objeto.temVolta) corBackground = "#3b2222"; 
+    else 
+        if(!objeto.itensNecessario) corBackground = "#000000";
+        else if(!objeto.explorado)corBackground = "#4b193d";
+
+
     let itens = itensNecessario.join(" ") == "" ? "<br>" : itensNecessario.join(" ");
     return `
         <button
