@@ -2,6 +2,7 @@ var mochila = [[],["❤","❤","❤"]]
 
 const button = document.getElementById("ButtonJogar");
 const botoesDisplay = document.getElementById("Botoes");
+const vidaDisplay = document.getElementById("Vida");
 const jogoDisplay = document.querySelector(".Jogo");
 const menuInicialDisplay = document.querySelector(".MenuInicial");
 const legendaDisplay = document.querySelector(".Legenda");
@@ -40,7 +41,8 @@ const mapa = {
         sala1: {itensNecessarios: [],itensRecebidos: [],itensParaSobreviver: [],acessa: [],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: false,mortal: true},
         sala2: {itensNecessarios: [],itensRecebidos: [],itensParaSobreviver: [],acessa: [],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: false,mortal: true},
         sala3: {itensNecessarios: [],itensRecebidos: [],itensParaSobreviver: [],acessa: [],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: false,mortal: true},
-        sala4: {itensNecessarios: [],itensRecebidos: [],itensParaSobreviver: [],acessa: [],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: false,mortal: true}
+        sala4: {itensNecessarios: [],itensRecebidos: [],itensParaSobreviver: [],acessa: [],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: false,mortal: true},
+        sala5: {itensNecessarios: [],itensRecebidos: [],itensParaSobreviver: [],acessa: [],historia: "GAME OVER!!",textoBotao: "",explorado: false,temVolta: false,mortal: true},
     },
 
     mapa4: {
@@ -61,6 +63,11 @@ button.addEventListener("click", () => {
 });
 
 botoesDisplay.addEventListener("click", (event) => {
+
+
+    tomarDano();
+    atualizarCoracoes();
+    if(testarVida()) return;
 
     let botaoClicado = event.target.closest("button");
 
@@ -91,6 +98,8 @@ botoesDisplay.addEventListener("click", (event) => {
 
 function renderizarBotoes() {
     limparComponente(botoesDisplay);
+
+    if (!coordAtual?.acessa?.length) return;
 
     coordAtual.acessa.forEach((local) => {
         let localApontado = encontrarSala(local);
@@ -147,6 +156,29 @@ function encontrarSala(local) {
     return mapa[nomeMapa][nomeSala];
 }
 
+function testarVida(){
+    if(mochila[1]?.length === 0){
+        
+        coordAnterior = coordAtualId;
+
+        coordAtualId = "mapa3_sala05";
+        coordAtual = encontrarSala(coordAtualId);
+
+        renderizarBotoes();
+        
+        return true;
+    }
+    return false;
+}
+
+function tomarDano(){
+    mochila[1].pop();
+}
+
+function atualizarCoracoes(){
+    vidaDisplay.textContent = mochila[1].join("");
+}
+
 // ISSUE 01 - Métodos da lógica de retorno
 
 // Criar um método que verifica se na posição atual o botão de retorno deve ficar disponível, este método deve ser chamado em toda mudança de posicionamento.
@@ -160,20 +192,6 @@ function encontrarSala(local) {
 // Criar um método que atualiza os itens na mochila e renderizados na tela.
 
 // Criar um método que verifica se a mochila possue um item específico.
-
-// ISSUE 3 - Métodos da lógica de dano
-
-// Criar um método para verificar se um usuário está sem vida, se sim, vai ao final de gameover. Este método deve ser chamado a cada mudança de posicionamento ou alteração na vida.
-
-// Criar um método para receber um dano e retirar um coração da tela.
-
-// ISSUE 4 - Métodos da lógica de movimento
-
-// Criar um método que verifica se a próxima casa é possível de ser acessada, caso não, renderiza uma mensagem na caixa de mensagens explicando o por que.
-
-// ISSUE 5 - Cores na legenda e botões.
-
-// Escolher as cores da legenda e dos botões e alterar no código a lógica dos seus métodos para que eles se adequem a elas corretamente.
 
 // ISSUE 6 - História
 
