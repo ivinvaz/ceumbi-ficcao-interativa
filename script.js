@@ -2,6 +2,7 @@ var mochila = [[],["❤","❤","❤"]]
 
 const button = document.getElementById("ButtonJogar");
 const botoesDisplay = document.getElementById("Botoes");
+const botaoRetorno = document.getElementById("BotaoRetorno");
 const vidaDisplay = document.getElementById("Vida");
 const jogoDisplay = document.querySelector(".Jogo");
 const menuInicialDisplay = document.querySelector(".MenuInicial");
@@ -62,10 +63,19 @@ button.addEventListener("click", () => {
     renderizarBotoes();
 });
 
+botaoRetorno.addEventListener("click", (event) => {
+    if (coordAnterior == null) return;
+    if (!coordAtual.temVolta) return;
+    [coordAtualId, coordAnterior] = [coordAnterior, coordAtualId];
+    coordAtual = encontrarSala(coordAtualId);
+    coordAtual.explorado = true;
+
+    renderizarBotoes();
+});
+
+
 botoesDisplay.addEventListener("click", (event) => {
 
-
-    tomarDano();
     atualizarCoracoes();
     if(testarVida()) return;
 
@@ -178,12 +188,6 @@ function tomarDano(){
 function atualizarCoracoes(){
     vidaDisplay.textContent = mochila[1].join("");
 }
-
-// ISSUE 01 - Métodos da lógica de retorno
-
-// Criar um método que verifica se na posição atual o botão de retorno deve ficar disponível, este método deve ser chamado em toda mudança de posicionamento.
-
-// Criar um listener para quando o botão de retornar for usado, fazendo com que o usuário retorne a ultima posição registrada.
 
 // ISSUE 2 - Métodos da lógica de itens
 
