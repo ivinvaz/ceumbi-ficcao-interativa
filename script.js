@@ -4,6 +4,7 @@ const button = document.getElementById("ButtonJogar");
 const botoesDisplay = document.getElementById("Botoes");
 const botaoRetorno = document.getElementById("BotaoRetorno");
 const vidaDisplay = document.getElementById("Vida");
+const itemDisplay = document.getElementById("Itens");
 const jogoDisplay = document.querySelector(".Jogo");
 const menuInicialDisplay = document.querySelector(".MenuInicial");
 const legendaDisplay = document.querySelector(".Legenda");
@@ -11,7 +12,7 @@ const legendaDisplay = document.querySelector(".Legenda");
 const mapa = {
     mapaInicial: {
         sala0: {
-            itensNecessarios: ["item3"],
+            itensNecessarios: ["🔑"],
             itensRecebidos: [],
             itensParaSobreviver: [],
             acessa: ["mapa1_sala0", "mapa1_sala1", "mapa1_sala2", "mapa1_sala3"],
@@ -24,17 +25,17 @@ const mapa = {
     },
 
     mapa1: {
-        sala0: {itensNecessarios: [],itensRecebidos: ["item1"],itensParaSobreviver: [],acessa: ["mapa3_sala0", "mapa1_sala3"],historia: "textoHistoria",textoBotao: "textoBotao123",explorado: false,temVolta: true,mortal: false},
+        sala0: {itensNecessarios: [],itensRecebidos: ["🔦"],itensParaSobreviver: [],acessa: ["mapa3_sala0", "mapa1_sala3"],historia: "textoHistoria",textoBotao: "textoBotao123",explorado: false,temVolta: true,mortal: false},
         sala1: {itensNecessarios: [],itensRecebidos: [],itensParaSobreviver: [],acessa: ["mapa3_sala0", "mapa2_sala3"],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: true,mortal: false},
-        sala2: {itensNecessarios: ["item1"],itensRecebidos: ["item2"],itensParaSobreviver: [],acessa: ["mapa1_sala3", "mapa2_sala0"],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: true,mortal: false},
+        sala2: {itensNecessarios: ["🔦"],itensRecebidos: ["😷"],itensParaSobreviver: [],acessa: ["mapa1_sala3", "mapa2_sala0"],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: true,mortal: false},
         sala3: {itensNecessarios: [],itensRecebidos: [],itensParaSobreviver: [],acessa: ["mapa2_sala3", "mapa2_sala1"],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: true,mortal: false}
     },
 
     mapa2: {
         sala0: {itensNecessarios: [],itensRecebidos: [],itensParaSobreviver: [],acessa: ["mapaInicial_sala0", "mapa3_sala1", "mapa2_sala1"],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: false,mortal: false},
-        sala1: {itensNecessarios: ["item4"],itensRecebidos: [],itensParaSobreviver: ["item2"],acessa: ["mapa3_sala1", "mapa2_sala2", "mapa3_sala2"],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: false,mortal: false},
+        sala1: {itensNecessarios: [],itensRecebidos: ["🧪"],itensParaSobreviver: ["😷"],acessa: ["mapa3_sala1", "mapa2_sala2", "mapa3_sala2"],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: false,mortal: false},
         sala2: {itensNecessarios: [],itensRecebidos: [],itensParaSobreviver: [],acessa: ["mapa4_sala0", "mapa3_sala3", "mapa3_sala4"],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: false,mortal: false},
-        sala3: {itensNecessarios: [],itensRecebidos: ["item3"],itensParaSobreviver: ["item2"],acessa: ["mapa3_sala0"],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: true,mortal: false}
+        sala3: {itensNecessarios: [],itensRecebidos: ["🔑"],itensParaSobreviver: ["😷"],acessa: ["mapa3_sala0"],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: true,mortal: false}
     },
 
     mapa3: {
@@ -47,11 +48,11 @@ const mapa = {
     },
 
     mapa4: {
-        sala0: {itensNecessarios: ["item1", "item2", "item3", "item4"],itensRecebidos: [],itensParaSobreviver: [],acessa: [],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: false,mortal: false}
+        sala0: {itensNecessarios: ["🔦", "😷", "🔑", "🧪"],itensRecebidos: [],itensParaSobreviver: [],acessa: [],historia: "textoHistoria",textoBotao: "textoBotao",explorado: false,temVolta: false,mortal: false}
     }
 };
 
-var coordAnterior = null;
+var historico = [];
 var coordAtualId = "mapaInicial_sala0";
 var coordAtual = encontrarSala(coordAtualId);
 
@@ -63,11 +64,13 @@ button.addEventListener("click", () => {
     renderizarBotoes();
 });
 
-botaoRetorno.addEventListener("click", (event) => {
-    if (coordAnterior == null) return;
+botaoRetorno.addEventListener("click", () => {
+    if (historico.length === 0) return;
     if (!coordAtual.temVolta) return;
-    [coordAtualId, coordAnterior] = [coordAnterior, coordAtualId];
+
+    coordAtualId = historico.pop();
     coordAtual = encontrarSala(coordAtualId);
+
     coordAtual.explorado = true;
 
     renderizarBotoes();
@@ -77,6 +80,7 @@ botaoRetorno.addEventListener("click", (event) => {
 botoesDisplay.addEventListener("click", (event) => {
 
     atualizarCoracoes();
+    
     if(testarVida()) return;
 
     let botaoClicado = event.target.closest("button");
@@ -95,10 +99,15 @@ botoesDisplay.addEventListener("click", (event) => {
 
     if (!podeEntrar) return;
 
-    coordAnterior = coordAtualId;
+    historico.push(coordAtualId);
 
     coordAtualId = proximoLocal;
     coordAtual = encontrarSala(coordAtualId);
+
+    if(coordAtual.itensRecebidos.length > 0){
+        adicionarItem(coordAtual.itensRecebidos[0]);
+    }
+    atualizarItens();
 
     coordAtual.explorado = true;
 
@@ -201,14 +210,11 @@ function atualizarCoracoes(){
     vidaDisplay.textContent = mochila[1].join("");
 }
 
-// ISSUE 2 - Métodos da lógica de itens
+function atualizarItens(){
+    itemDisplay.textContent = mochila[0].join(" ");
+}
 
-// Escolher os emojis que irão representar cada item.
-
-// Criar um método que atualiza os itens na mochila e renderizados na tela.
-
-// Criar um método que verifica se a mochila possue um item específico.
-
-// ISSUE 6 - História
-
-// Desenvolver toda a história do jogo com base no mapa pré-estabelecido.
+function adicionarItem(item){
+    if (mochila[0].includes(item)) return;
+    mochila[0].push(item);
+}
